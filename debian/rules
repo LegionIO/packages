@@ -1,0 +1,32 @@
+#!/usr/bin/make -f
+# debian/rules for legionio
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Nothing to build — pure Ruby gem installed via gem install
+
+override_dh_auto_install:
+	install -d $(CURDIR)/debian/legionio/lib/systemd/system
+	install -d $(CURDIR)/debian/legionio/etc/legionio
+	install -d $(CURDIR)/debian/legionio/etc/default
+	install -d $(CURDIR)/debian/legionio/etc/logrotate.d
+
+	install -m 0644 debian/legionio.service \
+		$(CURDIR)/debian/legionio/lib/systemd/system/legionio.service
+
+	install -m 0644 debian/legionio.default \
+		$(CURDIR)/debian/legionio/etc/default/legionio
+
+	install -m 0640 ../config/legionio.conf \
+		$(CURDIR)/debian/legionio/etc/legionio/legionio.conf
+
+	install -m 0644 ../config/logrotate.conf \
+		$(CURDIR)/debian/legionio/etc/logrotate.d/legionio
+
+override_dh_auto_test:
+	# Skip tests during package build
+
+override_dh_installsystemd:
+	dh_installsystemd --name=legionio --no-start

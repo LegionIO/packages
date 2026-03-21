@@ -1,0 +1,62 @@
+#!/bin/bash
+set -euo pipefail
+
+case "$1" in
+  configure)
+    # Create legionio group if it does not exist
+    if ! getent group legionio > /dev/null 2>&1; then
+      addgroup --system legionio
+    fi
+
+    # Create legionio user if it does not exist
+    if ! getent passwd legionio > /dev/null 2>&1; then
+      adduser \
+        --system \
+        --ingroup legionio \
+        --home /var/lib/legionio \
+        --no-create-home \
+        --shell /usr/sbin/nologin \
+        --disabled-password \
+        --gecos "LegionIO Async Job Engine" \
+        legionio
+    fi
+
+    # Create required directories
+    install -d -m 0750 -o legionio -g legionio /var/lib/legionio
+    install -d -m 0750 -o legionio -g legionio /var/log/legionio
+    install -d -m 0755 /etc/legionio
+
+    # Set ownership on config dir without clobbering user-modified files
+    chown root:legionio /etc/legionio
+    chmod 0750 /etc/legionio
+
+    # Protect the default env file — readable only by root and legionio group
+    if [ -f /etc/default/legionio ]; then
+      chown root:legionio /etc/default/legionio
+      chmod 0640 /etc/default/legionio
+    fi
+
+    # Protect the main config file
+    if [ -f /etc/legionio/legionio.conf ]; then
+      chown root:legionio /etc/legionio/legionio.conf
+      chmod 0640 /etc/legionio/legionio.conf
+    fi
+
+    # Reload systemd and enable the service
+    if command -v systemctl > /dev/null 2>&1; then
+      systemctl daemon-reload || true
+      systemctl enable legionio.service || true
+    fi
+    ;;
+
+  abort-upgrade|abort-remove|abort-deconfigure)
+    ;;
+
+  *)
+    echo "postinst called with unknown argument: $1" >&2
+    exit 1
+    ;;
+esac
+
+#DEBHELPER#
+exit 0

@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+
+case "$1" in
+  remove|upgrade|deconfigure)
+    if command -v systemctl > /dev/null 2>&1; then
+      # Stop the service if it is running
+      if systemctl is-active --quiet legionio.service; then
+        systemctl stop legionio.service || true
+      fi
+      # Disable the service
+      systemctl disable legionio.service || true
+    fi
+    ;;
+
+  failed-upgrade)
+    ;;
+
+  *)
+    echo "prerm called with unknown argument: $1" >&2
+    exit 1
+    ;;
+esac
+
+#DEBHELPER#
+exit 0

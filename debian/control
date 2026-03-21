@@ -1,0 +1,27 @@
+Source: legionio
+Section: utils
+Priority: optional
+Maintainer: Matthew Iverson <matthewdiverson@gmail.com>
+Build-Depends: debhelper (>= 12), ruby (>= 3.4)
+Standards-Version: 4.6.0
+Homepage: https://github.com/LegionIO
+Vcs-Git: https://github.com/LegionIO/LegionIO.git
+Vcs-Browser: https://github.com/LegionIO/LegionIO
+
+Package: legionio
+Architecture: all
+Depends: ruby (>= 3.4), ${misc:Depends}
+Recommends: rabbitmq-server
+Suggests: redis-server, memcached, vault
+Description: LegionIO async job engine
+ Extensible async job engine for Ruby. Schedules tasks, creates
+ relationships between services, and runs them concurrently via RabbitMQ.
+ .
+ The extension system (LEX) provides plugin-based integration with external
+ services. Extensions are gems named lex-* and are auto-discovered at boot.
+ .
+ Supported backends:
+  - RabbitMQ (AMQP 0.9.1) for messaging
+  - SQLite, PostgreSQL, or MySQL for persistence
+  - Redis or Memcached for caching
+  - HashiCorp Vault for secrets management

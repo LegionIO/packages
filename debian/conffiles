@@ -1,0 +1,3 @@
+/etc/default/legionio
+/etc/legionio/legionio.conf
+/etc/logrotate.d/legionio

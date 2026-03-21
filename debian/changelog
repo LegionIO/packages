@@ -1,0 +1,9 @@
+legionio (1.4.107-1) unstable; urgency=low
+
+  * Initial Debian package release.
+  * Installs LegionIO as a systemd service.
+  * Creates legionio system user and required directories.
+  * Ships default config at /etc/legionio/legionio.conf.
+  * Ships environment file at /etc/default/legionio.
+
+ -- Matthew Iverson <matthewdiverson@gmail.com>  Fri, 21 Mar 2026 00:00:00 +0000

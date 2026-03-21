@@ -1,0 +1,26 @@
+[Unit]
+Description=LegionIO Async Job Engine
+Documentation=https://github.com/LegionIO
+After=network-online.target rabbitmq-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=legionio
+Group=legionio
+EnvironmentFile=-/etc/default/legionio
+ExecStart=/usr/bin/legionio start
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/legionio /var/log/legionio
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

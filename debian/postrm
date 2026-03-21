@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euo pipefail
+
+case "$1" in
+  purge)
+    # Remove data and log directories on purge only
+    rm -rf /var/lib/legionio
+    rm -rf /var/log/legionio
+
+    # Remove config directory on purge only
+    rm -rf /etc/legionio
+
+    # Remove legionio user and group on purge
+    if getent passwd legionio > /dev/null 2>&1; then
+      deluser --quiet legionio || true
+    fi
+    if getent group legionio > /dev/null 2>&1; then
+      delgroup --quiet legionio || true
+    fi
+
+    # Reload systemd after service file is removed
+    if command -v systemctl > /dev/null 2>&1; then
+      systemctl daemon-reload || true
+    fi
+    ;;
+
+  remove)
+    # Reload systemd so the unit file disappears from listings
+    if command -v systemctl > /dev/null 2>&1; then
+      systemctl daemon-reload || true
+    fi
+    ;;
+
+  upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+    ;;
+
+  *)
+    echo "postrm called with unknown argument: $1" >&2
+    exit 1
+    ;;
+esac
+
+#DEBHELPER#
+exit 0
