@@ -53,7 +53,7 @@ cd packages
 bash scripts/build-deb.sh
 ```
 
-Output: `packages/dist/legionio_1.4.107-1_all.deb`
+Output: `packages/dist/legionio_1.5.20-1_all.deb`
 
 ### Build .rpm
 
@@ -62,18 +62,18 @@ cd packages
 bash scripts/build-rpm.sh
 ```
 
-Output: `packages/dist/legionio-1.4.107-1.noarch.rpm`
+Output: `packages/dist/legionio-1.5.20-1.noarch.rpm`
 
 ## Installation
 
 ```bash
 # Debian/Ubuntu
-sudo dpkg -i legionio_1.4.107-1_all.deb
+sudo dpkg -i legionio_1.5.20-1_all.deb
 
 # RHEL/CentOS/Rocky
-sudo rpm -ivh legionio-1.4.107-1.noarch.rpm
+sudo rpm -ivh legionio-1.5.20-1.noarch.rpm
 # or
-sudo dnf install ./legionio-1.4.107-1.noarch.rpm
+sudo dnf install ./legionio-1.5.20-1.noarch.rpm
 ```
 
 ## Post-Install
@@ -104,5 +104,5 @@ home directory `/var/lib/legionio`. The service runs as this user.
 
 ## Version
 
-Package version: 1.4.107
-LegionIO version: 1.4.107
+Package version: 1.5.20
+LegionIO version: 1.5.20
